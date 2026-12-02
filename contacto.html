@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!-- =============================================
+     SELAH - BY BIJHANYILLY | CONTACTO Y PEDIDOS
+     Estructura HTML5: la apariencia se controla desde CSS.
+     ============================================= -->
+<html lang="es">
+<head>
+    <!-- CONFIGURACIÓN DEL DOCUMENTO -->
+    <!-- UTF-8 permite tildes; viewport adapta la escala al celular. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultas, atención y preparación de pedidos de bolsos SELAH.">
+    <title>SELAH | Contacto y pedidos</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <!-- ESTILOS: kit, base común y finalmente hoja exclusiva. -->
+    <link rel="stylesheet" href="css/kit.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/contacto.css">
+    <!-- SCRIPTS: defer espera a que el navegador lea el HTML. -->
+    <script src="js/catalogo.js" defer></script>
+    <!-- CONFIGURACIÓN Y CONECTOR WHATSAPP: el orden permite reutilizar ambos desde el formulario. -->
+    <script src="js/config-contacto.js" defer></script>
+    <script src="js/whatsapp.js" defer></script>
+    <!-- CONTROLADOR DE CONTACTO: valida, prepara el ticket y activa el canal. -->
+    <script src="js/contacto.js" defer></script>
+</head>
+<body class="pagina-contacto">
+    <!-- ACCESIBILIDAD: permite saltar el menú usando el teclado. -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN COMÚN -->
+    <header class="cabecera">
+        <!-- CONTENEDOR DEL ENCABEZADO: alinea marca y menú con los márgenes laterales comunes. -->
+        <div class="contenedor cabecera-interior">
+            <!-- MARCA SELAH: logotipo y nombre; el enlace vuelve al inicio. -->
+            <a class="marca" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de SELAH" width="58" height="58">
+                <span class="marca-texto"><strong>SELAH</strong><small>BY BIJHANYILLY</small></span>
+            </a>
+            <!-- MENÚ PRINCIPAL: Inicio, Productos, Nosotros y Contacto; aria-current identifica la página activa. -->
+            <nav class="menu" aria-label="Menú principal">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html" aria-current="page" class="activo">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: un solo main y un solo h1 por página. -->
+    <main id="contenido" tabindex="-1">
+        <!-- PORTADA PRINCIPAL: presentación editorial en dos columnas. -->
+        <!-- SECCIÓN — CADA DETALLE EMPIEZA CON UNA CONVERSACIÓN.: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor portada" aria-labelledby="titulo-pagina">
+            <!-- COLUMNA DE TEXTO DE LA PORTADA: título, descripción y llamadas a la acción; usa el relleno del kit. -->
+            <div class="portada-texto">
+                <p class="subtitulo">SELAH · ATENCIÓN CON PROPÓSITO</p>
+                <h1 id="titulo-pagina">Cada detalle empieza con una conversación.</h1>
+                <p>Estamos aquí para ayudarte a encontrar ese bolso que refleja tu esencia, resolver tus dudas y acompañarte durante tu compra.</p>
+                <!-- GRUPO DE ACCIONES: Flexbox distribuye los botones y permite apilarlos en celulares. -->
+                <div class="acciones"><a class="boton" href="#formulario">Escríbenos</a> <a class="boton boton-secundario" href="#preguntas">Preguntas frecuentes</a></div>
+            </div>
+            <!-- figure agrupa una imagen y su texto descriptivo. -->
+            <!-- COLUMNA VISUAL DE LA PORTADA: fotografía y leyenda; conserva la proporción de la imagen. -->
+            <figure class="portada-visual">
+                <img src="img/beige.jpg" alt="Bolso color beige de la colección SELAH" width="800" height="600" fetchpriority="high">
+                <figcaption>Tu estilo, tu esencia.</figcaption>
+            </figure>
+        </section>
+        <!-- SERVICIOS: data-modo y data-motivo conectan los enlaces con JavaScript. -->
+        <!-- SECCIÓN — ¿EN QUÉ PODEMOS AYUDARTE?: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion servicios" aria-labelledby="titulo-ayuda">
+            <!-- TÍTULO Y PRESENTACIÓN DE LA SECCIÓN: bloque centrado de ancho completo. -->
+            <div class="encabezado-seccion"><p class="subtitulo">ESTAMOS PARA TI</p><h2 id="titulo-ayuda">¿En qué podemos ayudarte?</h2></div>
+            <!-- CUADRÍCULA DE TARJETAS INFORMATIVAS: distribuye los bloques de la sección con separación uniforme. -->
+            <div class="grid">
+                <!-- TARJETA INFORMATIVA — ASESORÍA DE COMPRA: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Asesoría de compra</h3><p>Consulta colores, referencias, disponibilidad y detalles de nuestros bolsos.</p><a class="enlace-servicio" href="#formulario" data-modo="consulta" data-motivo="Productos y disponibilidad">Consultar un producto</a></article>
+                <!-- TARJETA INFORMATIVA — PEDIDOS Y ENTREGAS: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Pedidos y entregas</h3><p>Prepara una solicitud de compra o consulta el estado de tu pedido.</p><a class="enlace-servicio" href="#formulario" data-modo="pedido">Realizar un pedido</a><a href="#formulario" data-modo="consulta" data-motivo="Pedidos y entregas">Consultar un pedido</a></article>
+                <!-- TARJETA INFORMATIVA — SERVICIO POSVENTA: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Servicio posventa</h3><p>Cuéntanos cualquier inquietud, sugerencia o reclamo sobre tu experiencia.</p><a class="enlace-servicio" href="#formulario" data-modo="consulta" data-motivo="Cambios, garantías y reclamos">Solicitar atención</a></article>
+            </div>
+        </section>
+        <!-- ATENCIÓN: pedido y consulta conviven en una sola página. -->
+        <!-- SECCIÓN — CUÉNTANOS CÓMO AYUDARTE.: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion ct-atencion" id="formulario" aria-labelledby="titulo-formulario">
+            <!-- PANEL PRINCIPAL — FORMULARIO DE CONSULTAS Y PEDIDOS: contiene los datos, la validación y la vista previa. -->
+            <div class="tarjeta ct-panel">
+                <p class="subtitulo">HABLEMOS</p>
+                <h2 id="titulo-formulario">Cuéntanos cómo ayudarte.</h2>
+                <p>Elige una modalidad y revisa el mensaje antes de compartirlo. Los campos con * son obligatorios.</p>
+                <p class="aviso" id="ct-inicializacion">Activa JavaScript para preparar tu consulta o pedido. No se envían datos automáticamente.</p>
+                <!-- FORMULARIO: hidden evita mostrar controles sin lógica activa.
+                     novalidate permite explicar los errores en español mediante JS. -->
+                <form id="formulario-contacto" method="post" novalidate hidden>
+                    <!-- SELECTOR DE MODALIDAD: el usuario elige consulta o pedido; solo se habilitan los campos correspondientes. -->
+                    <fieldset class="ct-modos">
+                        <legend>¿Qué deseas hacer?</legend>
+                        <div class="ct-selector">
+                            <label><input type="radio" name="modo" value="consulta" checked> Consulta</label>
+                            <label><input type="radio" name="modo" value="pedido"> Realizar un pedido</label>
+                        </div>
+                    </fieldset>
+                    <!-- DATOS COMUNES: for conecta cada etiqueta con su input. -->
+                    <!-- CAMPO — NOMBRE *: etiqueta vinculada al control por for/id. -->
+                    <div class="ct-campo">
+                        <label for="ct-nombre">Nombre *</label>
+                        <input id="ct-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="error-nombre" placeholder="Tu nombre">
+                        <small id="error-nombre" class="error" aria-live="polite"></small>
+                    </div>
+                    <!-- CONSULTA: los campos ocultos se desactivan con disabled. -->
+                    <fieldset id="ct-consulta" class="ct-grupo">
+                        <legend>Datos de tu consulta</legend>
+                        <!-- CUADRÍCULA DE CAMPOS: alinea las entradas y los mensajes de validación. -->
+                        <div class="ct-campos">
+                            <!-- CAMPO — MOTIVO DE CONSULTA *: etiqueta vinculada al control por for/id. -->
+                            <div class="ct-campo ct-ancho">
+                                <label for="ct-motivo">Motivo de consulta *</label>
+                                <select id="ct-motivo" name="motivo" required aria-describedby="error-motivo">
+                                    <option value="">Selecciona una opción</option>
+                                    <option>Productos y disponibilidad</option><option>Pedidos y entregas</option><option>Pagos</option><option>Cambios, garantías y reclamos</option><option>Sugerencias y felicitaciones</option><option>Otra consulta</option>
+                                </select>
+                                <small id="error-motivo" class="error" aria-live="polite"></small>
+                            </div>
+                            <!-- CAMPO — REFERENCIA DE PEDIDO (OPCIONAL): etiqueta vinculada al control por for/id. -->
+                            <div id="ct-referencia-grupo" class="ct-campo ct-ancho" hidden>
+                                <label for="ct-referencia">Referencia de pedido (opcional)</label>
+                                <input id="ct-referencia" name="referencia" maxlength="60" disabled aria-describedby="error-referencia">
+                                <small id="error-referencia" class="error" aria-live="polite"></small>
+                            </div>
+                            <!-- CAMPO — MENSAJE *: etiqueta vinculada al control por for/id. -->
+                            <div class="ct-campo ct-ancho">
+                                <label for="ct-mensaje">Mensaje *</label>
+                                <textarea id="ct-mensaje" name="mensaje" rows="5" required minlength="10" maxlength="800" aria-describedby="ct-ayuda-mensaje error-mensaje"></textarea>
+                                <div class="ct-nota"><small id="ct-ayuda-mensaje">De 10 a 800 caracteres.</small><small id="ct-contador">0 / 800</small></div>
+                                <small id="error-mensaje" class="error" aria-live="polite"></small>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <!-- PEDIDO: catálogo dinámico, cantidad entera y datos de entrega. -->
+                    <fieldset id="ct-pedido" class="ct-grupo" hidden disabled>
+                        <legend>Datos de tu pedido</legend>
+                        <!-- CUADRÍCULA DE CAMPOS: alinea las entradas y los mensajes de validación. -->
+                        <div class="ct-campos">
+                            <!-- CAMPO — SELECCIONA TU BOLSO *: etiqueta vinculada al control por for/id. -->
+                            <div class="ct-campo ct-ancho">
+                                <label for="ct-producto">Selecciona tu bolso *</label>
+                                <select id="ct-producto" name="producto" required aria-describedby="error-producto"><option value="">Selecciona una referencia</option></select>
+                                <small id="error-producto" class="error" aria-live="polite"></small>
+                            </div>
+                            <!-- FICHA: JavaScript actualiza el src y el alt al cambiar la referencia. -->
+                            <div class="ct-ficha ct-ancho" id="ct-ficha" hidden>
+                                <img id="ct-foto" src="img/beige.jpg" alt="Bolso seleccionado de SELAH" width="100" height="100">
+                                <div><strong id="ct-nombre-producto"></strong><p id="ct-precio-producto"></p></div>
+                            </div>
+                            <!-- CAMPO — CANTIDAD *: dato del formulario con su etiqueta y validación. -->
+                            <div class="ct-campo"><label for="ct-cantidad">Cantidad *</label><input id="ct-cantidad" name="cantidad" type="number" min="1" max="20" step="1" inputmode="numeric" value="1" required aria-describedby="ct-ayuda-cantidad error-cantidad"><small id="ct-ayuda-cantidad">Entre 1 y 20 unidades.</small><small id="error-cantidad" class="error" aria-live="polite"></small></div>
+                            <!-- CAMPO — MUNICIPIO *: dato del formulario con su etiqueta y validación. -->
+                            <div class="ct-campo"><label for="ct-municipio">Municipio *</label><input id="ct-municipio" name="municipio" autocomplete="address-level2" required minlength="2" maxlength="80" aria-describedby="error-municipio"><small id="error-municipio" class="error" aria-live="polite"></small></div>
+                            <!-- CAMPO — DIRECCIÓN DE ENTREGA *: dato del formulario con su etiqueta y validación. -->
+                            <div class="ct-campo ct-ancho"><label for="ct-direccion">Dirección de entrega *</label><input id="ct-direccion" name="direccion" autocomplete="street-address" required minlength="5" maxlength="180" aria-describedby="error-direccion"><small id="error-direccion" class="error" aria-live="polite"></small></div>
+                            <!-- CAMPO — TELÉFONO DE CONTACTO (OPCIONAL): dato del formulario con su etiqueta y validación. -->
+                            <div class="ct-campo ct-ancho"><label for="ct-telefono">Teléfono de contacto (opcional)</label><input id="ct-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="25" aria-describedby="error-telefono"><small id="error-telefono" class="error" aria-live="polite"></small></div>
+                            <!-- CAMPO — DETALLES ADICIONALES (OPCIONAL): dato del formulario con su etiqueta y validación. -->
+                            <div class="ct-campo ct-ancho"><label for="ct-detalles">Detalles adicionales (opcional)</label><textarea id="ct-detalles" name="detalles" rows="3" maxlength="300" aria-describedby="error-detalles"></textarea><small id="error-detalles" class="error" aria-live="polite"></small></div>
+                            <!-- OUTPUT: resultado calculado; no es un precio editable. -->
+                            <!-- RESUMEN ECONÓMICO — SUBTOTAL DEL PEDIDO: output anuncia el valor calculado. -->
+                            <div class="ct-total ct-ancho"><strong>Subtotal de productos</strong><output id="ct-subtotal" for="ct-producto ct-cantidad" aria-live="polite">Por calcular</output><small>Envío, disponibilidad y total definitivo por confirmar. No se realiza ningún cobro.</small></div>
+                        </div>
+                    </fieldset>
+                    <!-- PRIVACIDAD Y PREPARACIÓN LOCAL -->
+                    <div class="aviso ct-privacidad"><strong>Tu privacidad importa.</strong><p>Comparte solo los datos necesarios. No incluyas contraseñas, documentos de identidad ni datos bancarios. Si abres WhatsApp o el correo, el texto se trasladará al servicio elegido. El sitio no almacena ni envía automáticamente estos datos.</p><a id="ct-politica" hidden>Consultar política de tratamiento de datos</a></div>
+                    <button id="ct-preparar" class="boton" type="submit">Preparar mensaje</button>
+                    <p id="ct-estado" class="ct-estado" role="status"></p>
+                </form>
+                <noscript><p class="aviso">Puedes explorar la colección, pero para preparar una solicitud necesitas activar JavaScript.</p></noscript>
+                <!-- =============================================
+                     VISTA PREVIA — REVISIÓN Y ENVÍO POR WHATSAPP
+                     Solo se muestra después de validar el formulario.
+                     ============================================= -->
+                <section id="ct-resultado" class="ct-resultado" aria-labelledby="ct-titulo-resultado" hidden>
+                    <!-- ENCABEZADO DE CONFIRMACIÓN: mensaje listo, no enviado. -->
+                    <div class="ct-confirmacion">
+                        <span class="ct-confirmacion-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                            <p class="subtitulo">SELAH · ATENCIÓN PERSONALIZADA</p>
+                            <h3 id="ct-titulo-resultado" tabindex="-1">Tu mensaje está listo.</h3>
+                        </div>
+                    </div>
+                    <!-- PROGRESO: la revisión es el paso actual; WhatsApp todavía no se ha abierto. -->
+                    <ol class="ct-progreso" aria-label="Pasos de atención">
+                        <li>1. Preparar</li><li aria-current="step">2. Revisar</li><li>3. WhatsApp</li>
+                    </ol>
+                    <!-- TARJETA DEL MENSAJE: pre conserva los saltos de línea del ticket. -->
+                    <div class="ct-ticket">
+                        <div class="ct-ticket-cabecera">
+                            <span class="ct-ticket-icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5Z" stroke-linejoin="round"/></svg>
+                            </span>
+                            <div><strong>SELAH — BY BIJHANYILLY</strong><small id="ct-tipo-ticket">Consulta comercial</small></div>
+                        </div>
+                        <pre id="ct-vista" tabindex="0" aria-label="Texto del mensaje preparado"></pre>
+                        <p class="ct-ticket-estado" id="ct-estado-whatsapp" role="status"></p>
+                    </div>
+                    <!-- DESTINATARIO Y BOTÓN PRINCIPAL: el número procede exclusivamente de la configuración comercial. -->
+                    <p id="ct-wa-destino" class="ct-wa-destino"></p>
+                    <a id="ct-whatsapp" class="boton ct-whatsapp" target="_blank" rel="noopener noreferrer" aria-describedby="ct-aviso-canal ct-wa-destino" hidden>
+                        <svg class="ct-wa-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5Z" stroke-linejoin="round"/><path d="M9 8c-.9.4-.8 2 .8 3.8s3.6 2.8 4.6 2.2l1.2-1.2-2.2-1.2-.8.8a6 6 0 0 1-2.1-2.2l.6-.8L10 7.4Z" stroke-linejoin="round"/></svg>
+                        <span id="ct-whatsapp-texto">Enviar por WhatsApp</span><span class="ct-wa-flecha" aria-hidden="true">↗</span>
+                    </a>
+                    <!-- BOTÓN DESHABILITADO: no es posible abrir un chat sin número comercial. -->
+                    <button id="ct-whatsapp-inactivo" class="boton ct-whatsapp" type="button" disabled aria-describedby="ct-aviso-canal ct-wa-destino" hidden>WhatsApp no disponible</button>
+                    <!-- AYUDA DE ENVÍO: el cliente debe confirmar el mensaje dentro de WhatsApp. -->
+                    <p id="ct-aviso-canal" class="ct-aviso-envio"></p>
+                    <!-- EDICIÓN: conserva los datos y regresa al formulario. -->
+                    <button id="ct-editar" type="button" class="boton boton-secundario ct-editar">Editar mensaje</button>
+                    <!-- ALTERNATIVAS: la copia y el correo no compiten con el botón principal. -->
+                    <details id="ct-alternativas" class="ct-alternativas">
+                        <summary>¿No puedes abrir WhatsApp? Otras opciones</summary>
+                        <div class="acciones ct-alternativas-acciones">
+                            <button id="ct-copiar" type="button" class="boton boton-secundario">Copiar mensaje</button>
+                            <a id="ct-email-mensaje" class="boton boton-secundario" hidden>Preparar correo</a>
+                        </div>
+                        <p id="ct-estado-copia" class="ct-estado" role="status"></p>
+                    </details>
+                </section>
+            </div>
+            <!-- CANALES COMERCIALES: no se inventan datos que la marca no ha confirmado. -->
+            <!-- PANEL LATERAL — NUESTROS CANALES: utiliza el mismo relleno interior del formulario. -->
+            <aside class="ct-lateral" aria-labelledby="titulo-canales">
+                <p class="subtitulo">CERCA DE TI</p><h2 id="titulo-canales">Nuestros canales</h2>
+                <!-- CANAL DE ATENCIÓN — WHATSAPP: dato comercial mostrado en el panel lateral. -->
+                <div class="ct-dato"><h3>WhatsApp</h3><p id="ct-info-whatsapp">Canal comercial pendiente de confirmar.</p></div>
+                <!-- CANAL DE ATENCIÓN — CORREO ELECTRÓNICO: dato comercial mostrado en el panel lateral. -->
+                <div class="ct-dato"><h3>Correo electrónico</h3><p id="ct-info-correo">Correo comercial pendiente de confirmar.</p></div>
+                <!-- CANAL DE ATENCIÓN — UBICACIÓN: dato comercial mostrado en el panel lateral. -->
+                <div class="ct-dato"><h3>Ubicación</h3><p>Medellín, Colombia · Tienda virtual.</p></div>
+                <!-- CANAL DE ATENCIÓN — HORARIO DE ATENCIÓN: dato comercial mostrado en el panel lateral. -->
+                <div class="ct-dato"><h3>Horario de atención</h3><p id="ct-horario">Horario comercial pendiente de confirmar.</p></div>
+                <blockquote>“Y todo lo que hagáis, hacedlo de corazón, como para el Señor”.<cite>Colosenses 3:23</cite></blockquote>
+            </aside>
+        </section>
+        <!-- PREGUNTAS FRECUENTES: details y summary funcionan sin JavaScript. -->
+        <!-- SECCIÓN — PREGUNTAS FRECUENTES: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion ct-faq" id="preguntas" aria-labelledby="titulo-faq">
+            <div><p class="subtitulo">ANTES DE ESCRIBIRNOS</p><h2 id="titulo-faq">Preguntas frecuentes</h2><p>Orientación para una experiencia de compra más sencilla.</p></div>
+            <div>
+                <!-- PREGUNTA FRECUENTE — ¿CÓMO PUEDO REALIZAR UN PEDIDO? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cómo puedo realizar un pedido?</summary> <p>Explora nuestra <a href="producto.html">colección de bolsos</a> y diligencia el <a href="contacto.html?modo=pedido#formulario">formulario de pedidos</a>. Confirma con la tienda la disponibilidad y los detalles antes de pagar.</p> </details>
+                <!-- PREGUNTA FRECUENTE — ¿CÓMO CONSULTO LA DISPONIBILIDAD DE UN BOLSO? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cómo consulto la disponibilidad de un bolso?</summary> <p>Indica el color o la referencia que te interesa en el formulario de contacto. El catálogo no confirma existencias en tiempo real.</p> </details>
+                <!-- PREGUNTA FRECUENTE — ¿CUÁLES SON LOS MEDIOS DE PAGO? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cuáles son los medios de pago?</summary> <p>Consulta los medios habilitados antes de efectuar un pago. No compartas claves ni códigos de seguridad.</p> </details>
+                <!-- PREGUNTA FRECUENTE — ¿CUÁNTO CUESTA EL ENVÍO Y CUÁNTO TARDA? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cuánto cuesta el envío y cuánto tarda?</summary> <p>Solicita una cotización indicando tu municipio. Confirma cobertura, costo y plazo de entrega antes de finalizar la compra.</p> </details>
+                <!-- PREGUNTA FRECUENTE — ¿CÓMO PUEDO SOLICITAR UN CAMBIO O PRESENTAR UN RECLAMO? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cómo puedo solicitar un cambio o presentar un reclamo?</summary> <p>Selecciona «Cambios, garantías y reclamos» en el formulario. Describe la situación y agrega la referencia del pedido si la conoces. Consulta las condiciones oficiales aplicables con la tienda.</p> </details>
+                <!-- PREGUNTA FRECUENTE — ¿CÓMO CONSULTO EL ESTADO DE MI PEDIDO? Apertura y cierre nativos del navegador. -->
+                <details> <summary>¿Cómo consulto el estado de mi pedido?</summary> <p>Selecciona «Pedidos y entregas» e indica la referencia del pedido, si la tienes. El sitio aún no dispone de seguimiento automático.</p> </details>
+            </div>
+        </section>
+        <!-- CIERRE: devuelve al cliente al catálogo. -->
+        <!-- SECCIÓN DE CIERRE — UN BOLSO PARA CADA OCASIÓN.: invitación a continuar navegando. -->
+        <section class="contenedor seccion"><div class="franja"><div><h2>Un bolso para cada ocasión.</h2><p>Descubre nuestra colección y elige el diseño que va contigo.</p></div><a class="boton" href="producto.html">Explorar colección</a></div></section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: conserva los mismos enlaces del encabezado. -->
+    <footer class="pie">
+        <!-- CONTENEDOR INTERIOR DEL PIE: alinea los textos y los enlaces con el resto de la tienda. -->
+        <div class="contenedor">
+            <p><strong>SELAH - BY BIJHANYILLY</strong></p>
+            <p>Tu estilo, tu esencia. · Medellín, Colombia</p>
+            <!-- MENÚ DEL PIE DE PÁGINA: repite los cuatro destinos de la navegación principal. -->
+            <nav class="menu" aria-label="Navegación del pie de página">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html" aria-current="page" class="activo">Contacto</a>
+            </nav>
+            <p>Colosenses 3:23</p>
+            <p class="copyright">© 2026 SELAH. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

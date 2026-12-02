@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- =============================================
+     SELAH - BY BIJHANYILLY | NOSOTROS
+     Estructura HTML5: la apariencia se controla desde CSS.
+     ============================================= -->
+<html lang="es">
+<head>
+    <!-- CONFIGURACIÓN DEL DOCUMENTO -->
+    <!-- UTF-8 permite tildes; viewport adapta la escala al celular. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historia, propósito y valores de SELAH, Medellín.">
+    <title>SELAH | Nosotros</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <!-- ESTILOS: kit, base común y finalmente hoja exclusiva. -->
+    <link rel="stylesheet" href="css/kit.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/nosotros.css">
+
+</head>
+<body class="pagina-nosotros">
+    <!-- ACCESIBILIDAD: permite saltar el menú usando el teclado. -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN COMÚN -->
+    <header class="cabecera">
+        <!-- CONTENEDOR DEL ENCABEZADO: alinea marca y menú con los márgenes laterales comunes. -->
+        <div class="contenedor cabecera-interior">
+            <!-- MARCA SELAH: logotipo y nombre; el enlace vuelve al inicio. -->
+            <a class="marca" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de SELAH" width="58" height="58">
+                <span class="marca-texto"><strong>SELAH</strong><small>BY BIJHANYILLY</small></span>
+            </a>
+            <!-- MENÚ PRINCIPAL: Inicio, Productos, Nosotros y Contacto; aria-current identifica la página activa. -->
+            <nav class="menu" aria-label="Menú principal">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html" aria-current="page" class="activo">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: un solo main y un solo h1 por página. -->
+    <main id="contenido" tabindex="-1">
+        <!-- PORTADA PRINCIPAL: presentación editorial en dos columnas. -->
+        <!-- SECCIÓN — CONOCE NUESTRA HISTORIA: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor portada" aria-labelledby="titulo-pagina">
+            <!-- COLUMNA DE TEXTO DE LA PORTADA: título, descripción y llamadas a la acción; usa el relleno del kit. -->
+            <div class="portada-texto">
+                <p class="subtitulo">SELAH · NUESTRA HISTORIA</p>
+                <h1 id="titulo-pagina">Conoce nuestra historia</h1>
+                <p>Una tienda virtual nacida en Medellín, con el propósito de acompañar tu estilo y emprender con excelencia.</p>
+                <!-- GRUPO DE ACCIONES: Flexbox distribuye los botones y permite apilarlos en celulares. -->
+                <div class="acciones"><a class="boton" href="producto.html">Explorar colección</a> <a class="boton boton-secundario" href="contacto.html">Conversemos</a></div>
+            </div>
+            <!-- figure agrupa una imagen y su texto descriptivo. -->
+            <!-- COLUMNA VISUAL DE LA PORTADA: fotografía y leyenda; conserva la proporción de la imagen. -->
+            <figure class="portada-visual">
+                <img src="img/logo.jpg" alt="Identidad visual de SELAH" width="800" height="600" fetchpriority="high">
+                <figcaption>Excelencia, honestidad y fe.</figcaption>
+            </figure>
+        </section>
+        <!-- HISTORIA: se conserva el texto original del emprendimiento. -->
+        <!-- SECCIÓN — ¿QUIÉNES SOMOS?: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion historia" aria-labelledby="quienes">
+            <!-- PANEL DE HISTORIA — ¿QUIÉNES SOMOS?: contiene el relato original del emprendimiento. -->
+            <div class="tarjeta">
+                <h2 id="quienes">¿Quiénes somos?</h2>
+                <p>Somos una tienda online creada en Medellín con un propósito claro: ofrecer bolsos femeninos, elegantes y delicados que complementen y eleven cada uno de tus outfits.</p>
+                <p>Creemos que cada detalle cuenta y que emprender con excelencia, honestidad y fe transforma todo lo que tocamos.</p>
+                <p>Hoy empezamos seleccionando referencias llenas de estilo y calidad pensadas para acompañarte en tu día a día, con la visión de seguir creciendo y construyendo una marca con identidad propia y propósito.</p>
+            </div>
+            <!-- PANEL DE INSPIRACIÓN — COLOSENSES 3:23: cita que acompaña la identidad de la marca. -->
+            <aside class="cita" aria-label="Inspiración de la marca">
+                <blockquote>“Y todo lo que hagáis, hacedlo de corazón, como para el Señor”.</blockquote><cite>Colosenses 3:23</cite>
+            </aside>
+        </section>
+        <!-- PRINCIPIOS: desarrollados a partir de la historia original. -->
+        <!-- SECCIÓN — LO QUE NOS INSPIRA: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion valores" aria-labelledby="principios">
+            <!-- TÍTULO Y PRESENTACIÓN DE LA SECCIÓN: bloque centrado de ancho completo. -->
+            <div class="encabezado-seccion"><p class="subtitulo">NUESTRA ESENCIA</p><h2 id="principios">Lo que nos inspira</h2></div>
+            <!-- CUADRÍCULA DE TARJETAS INFORMATIVAS: distribuye los bloques de la sección con separación uniforme. -->
+            <div class="grid">
+                <!-- TARJETA INFORMATIVA — EXCELENCIA: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Excelencia</h3><p>Buscamos que cada detalle de la tienda acompañe tu experiencia de compra.</p></article>
+                <!-- TARJETA INFORMATIVA — HONESTIDAD: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Honestidad</h3><p>Queremos comunicar precios, disponibilidad y condiciones con claridad.</p></article>
+                <!-- TARJETA INFORMATIVA — FE: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Fe</h3><p>Construimos una marca con identidad propia y propósito.</p></article>
+            </div>
+        </section>
+        <!-- INVITACIÓN A CONOCER LA TIENDA -->
+        <!-- SECCIÓN DE CIERRE — TU ESTILO, TU ESENCIA.: invitación a continuar navegando. -->
+        <section class="contenedor seccion"><div class="franja"><div><h2>Tu estilo, tu esencia.</h2><p>Conoce las referencias que hemos seleccionado para acompañarte.</p></div><a class="boton" href="producto.html">Ver colección</a></div></section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: conserva los mismos enlaces del encabezado. -->
+    <footer class="pie">
+        <!-- CONTENEDOR INTERIOR DEL PIE: alinea los textos y los enlaces con el resto de la tienda. -->
+        <div class="contenedor">
+            <p><strong>SELAH - BY BIJHANYILLY</strong></p>
+            <p>Tu estilo, tu esencia. · Medellín, Colombia</p>
+            <!-- MENÚ DEL PIE DE PÁGINA: repite los cuatro destinos de la navegación principal. -->
+            <nav class="menu" aria-label="Navegación del pie de página">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html" aria-current="page" class="activo">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <p>Colosenses 3:23</p>
+            <p class="copyright">© 2026 SELAH. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

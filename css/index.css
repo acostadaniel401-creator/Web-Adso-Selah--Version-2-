@@ -1,0 +1,109 @@
+/* =============================================
+   SELAH - INICIO | ESTILOS EXCLUSIVOS DE INDEX.HTML
+   01. EXPERIENCIA EDITORIAL DE BIENVENIDA
+   Colores, tipografías, medidas y controles vienen del kit.
+   ============================================= */
+
+/* PORTADA — TU ESTILO, TU ESENCIA
+   Dos columnas: mensaje de marca y fotografía protagonista.
+   Conserva el relleno general de 1 cm y los márgenes de 2 cm. */
+.pagina-inicio .portada {
+    margin-top: 28px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    background: linear-gradient(125deg, var(--color-fondo), var(--beige));
+}
+.pagina-inicio .portada-texto h1 {
+    font-size: clamp(2.3rem, 5.5vw, 4.8rem);
+    max-width: 15ch;
+}
+.pagina-inicio .portada-visual img {
+    max-height: 540px;
+}
+
+/* BIENVENIDA — ELEGANCIA QUE TE ACOMPAÑA
+   Se centra el mensaje sin estrechar el contenedor principal. */
+.pagina-inicio .bienvenida > p {
+    max-width: 75ch;
+    margin-inline: auto;
+}
+.pagina-inicio .bienvenida .acciones {
+    justify-content: center;
+}
+
+/* 02. SELECCIÓN EDITORIAL — TRES FORMAS DE LLEVAR TU ESENCIA */
+/* CABECERA: el título y el botón de catálogo se alinean en los extremos. */
+.pagina-inicio .seleccion-cabecera {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--separacion-columnas);
+    margin-bottom: 24px;
+}
+.pagina-inicio .seleccion-cabecera p:last-child { margin-bottom: 0; }
+/* MOSAICO: la tarjeta beige ocupa dos filas; las otras dos son horizontales.
+   minmax(0, ...) evita que una imagen o un título ensanche el contenedor. */
+.pagina-inicio .seleccion-mosaico {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--separacion-columnas);
+}
+.pagina-inicio .destacado-principal {
+    grid-row: span 2;
+    padding: var(--relleno-panel);
+    background: var(--color-fondo);
+}
+.pagina-inicio .destacado-principal .foto {
+    aspect-ratio: 5 / 3;
+    max-height: 440px;
+}
+.pagina-inicio .destacado-secundario {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--separacion-columnas);
+    padding: var(--relleno-tarjeta);
+}
+.pagina-inicio .destacado-secundario .foto { margin: 0; }
+.pagina-inicio .destacado-texto { min-width: 0; }
+.pagina-inicio .destacado-texto h3 { font-size: clamp(1.25rem, 2.2vw, 1.85rem); }
+.pagina-inicio .destacado-texto .subtitulo { color: var(--vinotinto); }
+.pagina-inicio .destacado-texto .boton { width: auto; }
+.pagina-inicio .nota-destacados { margin-top: 16px; }
+
+/* 03. GUÍA DE COMPRA — ELIGE, PREPARA Y CONFIRMA
+   La lista numerada explica el proceso sin simular pagos o existencias. */
+.pagina-inicio .guia-inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--relleno-panel);
+    padding: var(--relleno-panel);
+    background: var(--beige-oscuro);
+    border: 1px solid var(--color-detalles);
+    border-radius: var(--radio);
+}
+.pagina-inicio .guia-pasos { padding-left: 1.8rem; }
+.pagina-inicio .guia-pasos li { padding: 10px 0 10px 6px; border-bottom: 1px solid var(--color-detalles); }
+.pagina-inicio .guia-pasos li:last-child { border-bottom: 0; }
+.pagina-inicio .guia-pasos li::marker { color: var(--vinotinto); font-weight: bold; }
+.pagina-inicio .guia-pasos p { margin-bottom: 0; }
+/* 04. VALORES — CADA DETALLE CUENTA: Estilo, Atención y Propósito. */
+.pagina-inicio .valores .tarjeta { border-top: 3px solid var(--rosa-antiguo); }
+.pagina-inicio .valores .tarjeta p:last-child { margin-bottom: 0; }
+
+/* 05. ADAPTACIÓN A TABLET Y CELULAR
+   El mosaico se apila y las tarjetas recuperan la lectura vertical. */
+@media (max-width: 1000px) {
+    .pagina-inicio .seleccion-mosaico { grid-template-columns: 1fr; }
+    .pagina-inicio .destacado-principal { grid-row: auto; }
+}
+@media (max-width: 700px) {
+    .pagina-inicio .portada { margin-top: 16px; grid-template-columns: 1fr; }
+    .pagina-inicio .guia-inicio { grid-template-columns: 1fr; }
+    .pagina-inicio .portada-visual img { max-height: 250px; }
+}
+@media (max-width: 480px) {
+    .pagina-inicio .destacado-secundario { grid-template-columns: 1fr; }
+    .pagina-inicio .destacado-texto .boton { width: 100%; }
+    .pagina-inicio .seleccion-cabecera > .boton { width: 100%; }
+}

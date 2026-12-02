@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- =============================================
+     SELAH - BY BIJHANYILLY | TIENDA DE BOLSOS
+     Estructura HTML5: la apariencia se controla desde CSS.
+     ============================================= -->
+<html lang="es">
+<head>
+    <!-- CONFIGURACIÓN DEL DOCUMENTO -->
+    <!-- UTF-8 permite tildes; viewport adapta la escala al celular. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda virtual de bolsos femeninos SELAH, Medellín.">
+    <title>SELAH | Tienda de bolsos</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <!-- ESTILOS: kit, base común y finalmente hoja exclusiva. -->
+    <link rel="stylesheet" href="css/kit.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/index.css">
+
+</head>
+<body class="pagina-inicio">
+    <!-- ACCESIBILIDAD: permite saltar el menú usando el teclado. -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN COMÚN -->
+    <header class="cabecera">
+        <!-- CONTENEDOR DEL ENCABEZADO: alinea marca y menú con los márgenes laterales comunes. -->
+        <div class="contenedor cabecera-interior">
+            <!-- MARCA SELAH: logotipo y nombre; el enlace vuelve al inicio. -->
+            <a class="marca" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de SELAH" width="58" height="58">
+                <span class="marca-texto"><strong>SELAH</strong><small>BY BIJHANYILLY</small></span>
+            </a>
+            <!-- MENÚ PRINCIPAL: Inicio, Productos, Nosotros y Contacto; aria-current identifica la página activa. -->
+            <nav class="menu" aria-label="Menú principal">
+                <a href="index.html" aria-current="page" class="activo">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: un solo main y un solo h1 por página. -->
+    <main id="contenido" tabindex="-1">
+        <!-- PORTADA PRINCIPAL: presentación editorial en dos columnas. -->
+        <!-- SECCIÓN — TU ESTILO, TU ESENCIA: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor portada" aria-labelledby="titulo-pagina">
+            <!-- COLUMNA DE TEXTO DE LA PORTADA: título, descripción y llamadas a la acción; usa el relleno del kit. -->
+            <div class="portada-texto">
+                <p class="subtitulo">SELAH · BY BIJHANYILLY</p>
+                <h1 id="titulo-pagina">Tu estilo, tu esencia</h1>
+                <p>Bolsos femeninos, elegantes y delicados que complementan cada uno de tus outfits.</p>
+                <!-- GRUPO DE ACCIONES: Flexbox distribuye los botones y permite apilarlos en celulares. -->
+                <div class="acciones"><a class="boton" href="producto.html">Descubrir colección</a> <a class="boton boton-secundario" href="contacto.html?modo=pedido#formulario">Realizar pedido</a></div>
+            </div>
+            <!-- figure agrupa una imagen y su texto descriptivo. -->
+            <!-- COLUMNA VISUAL DE LA PORTADA: fotografía y leyenda; conserva la proporción de la imagen. -->
+            <figure class="portada-visual">
+                <img src="img/beige.jpg" alt="Bolso color beige de SELAH" width="800" height="600" fetchpriority="high">
+                <figcaption>Un bolso para cada ocasión.</figcaption>
+            </figure>
+        </section>
+        <!-- BIENVENIDA Y PROPUESTA DE VALOR -->
+        <!-- SECCIÓN — ELEGANCIA QUE TE ACOMPAÑA: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion bienvenida texto-centro" aria-labelledby="bienvenida">
+            <p class="subtitulo">ELEGANCIA CON PROPÓSITO</p>
+            <h2 id="bienvenida">Elegancia que te acompaña</h2>
+            <p>Descubre nuestra colección de bolsos y encuentra ese diseño especial que refleja tu personalidad.</p>
+            <!-- GRUPO DE ACCIONES: Flexbox distribuye los botones y permite apilarlos en celulares. -->
+            <div class="acciones"><a class="boton boton-secundario" href="nosotros.html">Conoce nuestra historia</a></div>
+        </section>
+        <!-- =============================================
+             SELECCIÓN EDITORIAL — TRES FORMAS DE LUCIR SELAH
+             Inicio inspira; Productos conserva el catálogo completo.
+             Cada artículo enlaza al pedido de su referencia real.
+             ============================================= -->
+        <section class="contenedor seccion seleccion-inicio" aria-labelledby="destacados">
+            <!-- CABECERA DE LA SELECCIÓN: título y enlace al catálogo completo. -->
+            <div class="seleccion-cabecera">
+                <div><p class="subtitulo">INSPÍRATE CON SELAH</p><h2 id="destacados">Tres formas de llevar tu esencia</h2><p>Una selección de nuestra colección para distintas ocasiones.</p></div>
+                <a class="boton boton-secundario" href="producto.html">Ver las 8 referencias</a>
+            </div>
+            <!-- MOSAICO EDITORIAL: una referencia principal y dos secundarias.
+                 Grid distribuye las historias visuales sin repetir la cuadrícula comercial. -->
+            <div class="seleccion-mosaico">
+                <!-- DESTACADO PRINCIPAL — BOLSO BEIGE: estilo cotidiano. -->
+                <article class="tarjeta producto destacado-principal" data-producto="beige" data-precio="70000">
+                    <img class="foto" src="img/beige.jpg" alt="Bolso color beige de la colección SELAH" width="800" height="600" loading="lazy">
+                    <div class="destacado-texto">
+                        <p class="subtitulo">01 / PARA CADA DÍA</p>
+                        <h3>Bolso color beige</h3><p>Un tono versátil para acompañar tus outfits cotidianos.</p>
+                        <p class="precio">$70.000 COP</p>
+                        <a class="boton" href="contacto.html?modo=pedido&amp;producto=beige#formulario" aria-label="Pedir Bolso color beige">Pedir este bolso</a>
+                    </div>
+                </article>
+                <!-- DESTACADO SECUNDARIO — BOLSO NEGRO GRANDE: salidas elegantes. -->
+                <article class="tarjeta producto destacado-secundario" data-producto="negro-grande" data-precio="80000">
+                    <img class="foto" src="img/NegroC.jpg" alt="Bolso negro grande de la colección SELAH" width="800" height="600" loading="lazy">
+                    <div class="destacado-texto">
+                        <p class="subtitulo">02 / UNA OCASIÓN ESPECIAL</p>
+                        <h3>Bolso negro grande</h3><p>Una alternativa clásica para tus salidas elegantes.</p>
+                        <p class="precio">$80.000 COP</p>
+                        <a class="boton boton-secundario" href="contacto.html?modo=pedido&amp;producto=negro-grande#formulario" aria-label="Pedir Bolso negro grande">Pedir este bolso</a>
+                    </div>
+                </article>
+                <!-- DESTACADO SECUNDARIO — BOLSO LILA: un acento de color. -->
+                <article class="tarjeta producto destacado-secundario" data-producto="lila" data-precio="80000">
+                    <img class="foto" src="img/lila.jpg" alt="Bolso color lila de la colección SELAH" width="800" height="600" loading="lazy">
+                    <div class="destacado-texto">
+                        <p class="subtitulo">03 / UN TOQUE DE COLOR</p>
+                        <h3>Bolso color lila</h3><p>Un diseño delicado para expresar tu personalidad.</p>
+                        <p class="precio">$80.000 COP</p>
+                        <a class="boton boton-secundario" href="contacto.html?modo=pedido&amp;producto=lila#formulario" aria-label="Pedir Bolso color lila">Pedir este bolso</a>
+                    </div>
+                </article>
+            </div>
+            <p class="texto-suave nota-destacados">Precios en pesos colombianos. Disponibilidad y envío por confirmar con la tienda.</p>
+        </section>
+        <!-- GUÍA DE COMPRA — TRES PASOS PARA SOLICITAR UN BOLSO.
+             La lista ordenada comunica la secuencia también sin estilos CSS. -->
+        <section class="contenedor seccion guia-inicio" aria-labelledby="titulo-guia">
+            <div class="guia-introduccion">
+                <p class="subtitulo">DE LA INSPIRACIÓN A TU ELECCIÓN</p>
+                <h2 id="titulo-guia">Elige, prepara y confirma</h2>
+                <p>Te acompañamos en el proceso de compra. La solicitud no realiza ningún cobro.</p>
+                <a class="boton" href="contacto.html?modo=pedido#formulario">Preparar un pedido</a>
+            </div>
+            <ol class="guia-pasos">
+                <li><strong>Explora los diseños</strong><p>Consulta las ocho referencias y sus precios en Productos.</p></li>
+                <li><strong>Prepara tu solicitud</strong><p>Selecciona el bolso y la cantidad; revisa el subtotal y los datos.</p></li>
+                <li><strong>Confirma con SELAH</strong><p>Consulta disponibilidad, envío y medios de pago por un canal oficial.</p></li>
+            </ol>
+        </section>
+        <!-- VALORES DE MARCA: contenido coherente con la historia original. -->
+        <!-- SECCIÓN — CADA DETALLE CUENTA: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion valores" aria-labelledby="valores">
+            <!-- TÍTULO Y PRESENTACIÓN DE LA SECCIÓN: bloque centrado de ancho completo. -->
+            <div class="encabezado-seccion"><h2 id="valores">Cada detalle cuenta</h2></div>
+            <!-- CUADRÍCULA DE TARJETAS INFORMATIVAS: distribuye los bloques de la sección con separación uniforme. -->
+            <div class="grid">
+                <!-- TARJETA INFORMATIVA — ESTILO: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Estilo</h3><p>Diseños para complementar tus ocasiones cotidianas y especiales.</p></article>
+                <!-- TARJETA INFORMATIVA — ATENCIÓN: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Atención</h3><p>Consulta referencias, disponibilidad y condiciones antes de hacer tu compra.</p></article>
+                <!-- TARJETA INFORMATIVA — PROPÓSITO: título, descripción y acciones si corresponde. -->
+                <article class="tarjeta"><h3>Propósito</h3><p>Emprendemos con excelencia, honestidad y fe.</p></article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: conserva los mismos enlaces del encabezado. -->
+    <footer class="pie">
+        <!-- CONTENEDOR INTERIOR DEL PIE: alinea los textos y los enlaces con el resto de la tienda. -->
+        <div class="contenedor">
+            <p><strong>SELAH - BY BIJHANYILLY</strong></p>
+            <p>Tu estilo, tu esencia. · Medellín, Colombia</p>
+            <!-- MENÚ DEL PIE DE PÁGINA: repite los cuatro destinos de la navegación principal. -->
+            <nav class="menu" aria-label="Navegación del pie de página">
+                <a href="index.html" aria-current="page" class="activo">Inicio</a>
+                <a href="producto.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <p>Colosenses 3:23</p>
+            <p class="copyright">© 2026 SELAH. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

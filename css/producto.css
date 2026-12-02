@@ -1,0 +1,74 @@
+/* =============================================
+   SELAH - PRODUCTOS | ESTILOS DE PRODUCTO.HTML
+   01. CATÁLOGO COMERCIAL: COMPARAR Y ELEGIR
+   Comparte la marca de Inicio, pero no su composición editorial.
+   ============================================= */
+
+/* CABECERA COMERCIAL — NUESTRA COLECCIÓN
+   Un panel compacto sustituye la gran portada de Inicio. */
+.pagina-producto .catalogo-portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    margin-top: 28px;
+    background: var(--color-fondo);
+    border: 1px solid var(--color-detalles);
+    border-radius: var(--radio);
+    overflow: hidden;
+}
+.pagina-producto .catalogo-titulo { padding: var(--relleno-panel); }
+.pagina-producto .catalogo-titulo h1 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
+/* RESUMEN — OCHO REFERENCIAS Y RANGO DE PRECIOS. */
+.pagina-producto .catalogo-resumen {
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    padding: var(--relleno-panel);
+    background: var(--vinotinto);
+    color: var(--blanco);
+    min-width: 0;
+}
+.pagina-producto .catalogo-resumen strong {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    display: block;
+    overflow-wrap: anywhere;
+}
+.pagina-producto .catalogo-resumen span { display: block; }
+.pagina-producto .catalogo-resumen a { color: var(--blanco); width: fit-content; }
+.pagina-producto .catalogo-resumen a:focus-visible { outline-color: var(--blanco); }
+
+/* 02. HERRAMIENTAS — BÚSQUEDA, PRECIO MÁXIMO Y ORDENACIÓN
+   Los controles se alinean en una barra comercial encima de los productos. */
+.pagina-producto #catalogo { padding-top: 32px; }
+.pagina-producto #catalogo .encabezado-seccion { text-align: left; margin-bottom: 18px; }
+.pagina-producto #catalogo .encabezado-seccion > p { margin-inline: 0; }
+.pagina-producto .filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: var(--separacion-columnas);
+    align-items: end;
+    padding: var(--relleno-panel);
+    margin-bottom: 16px;
+}
+.pagina-producto .filtros > div { min-width: 0; }
+.pagina-producto .filtros label { display: block; margin-bottom: 5px; }
+.pagina-producto .filtros .acciones { align-self: end; }
+/* CONTADOR Y CATÁLOGO VACÍO: se actualizan al filtrar. */
+.pagina-producto .estado-catalogo { margin-bottom: 18px; color: var(--texto-suave); }
+.pagina-producto .sin-resultados { margin-top: 16px; }
+/* 03. TARJETAS COMERCIALES — CUADRÍCULA DE LAS OCHO REFERENCIAS
+   Mantienen dimensiones uniformes para comparar fotografías y precios. */
+.pagina-producto .producto { border-top: 3px solid var(--rosa-antiguo); }
+.pagina-producto .producto .foto { max-height: 340px; }
+
+/* 04. ADAPTACIÓN A TABLET Y CELULAR
+   Dos controles por fila en tablet; uno por fila en celular. */
+@media (max-width: 1100px) {
+    .pagina-producto .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .pagina-producto .catalogo-portada { margin-top: 16px; grid-template-columns: 1fr; }
+    .pagina-producto .filtros { grid-template-columns: 1fr; }
+    .pagina-producto .filtros .boton { width: 100%; }
+}

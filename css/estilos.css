@@ -1,0 +1,237 @@
+/* =============================================
+   SELAH - BY BIJHANYILLY
+   02. ESTILOS COMPARTIDOS DE TODA LA TIENDA
+   Se cargan después de kit.css y antes del CSS de cada página.
+   ============================================= */
+
+/* ENCABEZADO Y MARCA */
+/* Flexbox distribuye la marca y los enlaces en una misma fila. */
+.cabecera {
+    background: var(--vinotinto);
+    color: var(--blanco);
+    box-shadow: var(--sombra);
+}
+.cabecera-interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 88px;
+    padding-block: 12px;
+}
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--blanco);
+    text-decoration: none;
+}
+.marca img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.marca-texto {
+    display: grid;
+    line-height: 1.2;
+}
+.marca-texto strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.65rem;
+    letter-spacing: .12em;
+}
+.marca-texto small {
+    font-size: .63rem;
+    letter-spacing: .13em;
+}
+
+/* MENÚ PRINCIPAL Y MENÚ DEL PIE */
+/* aria-current identifica la página actual también para lectores de pantalla. */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px 22px;
+}
+.menu a {
+    color: var(--blanco);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+.menu a:hover, .menu a[aria-current="page"] {
+    color: var(--beige-oscuro);
+    border-color: var(--color-detalles);
+}
+.cabecera :focus-visible, .pie :focus-visible {
+    outline-color: var(--blanco);
+}
+
+/* PORTADAS EDITORIALES: MISMA COMPOSICIÓN EN LAS CUATRO PÁGINAS */
+.portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    background: var(--color-fondo);
+    border: 1px solid var(--color-detalles);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+/* PORTADA: COLUMNA DE TEXTO Y BOTONES
+   El relleno común crea una distancia de 1 cm desde el borde del panel. */
+.portada-texto {
+    padding: var(--relleno-panel);
+    align-self: center;
+    min-width: 0;
+}
+.portada-texto p:not(.subtitulo) {
+    max-width: 75ch; /* Limita únicamente la longitud de lectura del párrafo. */
+}
+.portada-texto .acciones {
+    margin-top: 22px;
+}
+/* PORTADA: COLUMNA DE IMAGEN Y LEYENDA DE MARCA */
+.portada-visual {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-width: 0;
+    background: var(--blanco);
+}
+.portada-visual img {
+    width: 100%;
+    height: 100%;
+    max-height: 430px;
+    min-height: 220px;
+    object-fit: contain;
+    padding: var(--relleno-panel);
+}
+.portada-visual figcaption {
+    background: var(--vinotinto);
+    color: var(--blanco);
+    font-family: var(--fuente-titulos);
+    font-style: italic;
+    padding: 16px var(--relleno-panel);
+}
+
+/* CABECERAS DE SECCIÓN Y TARJETAS DE PRODUCTOS */
+/* TÍTULOS DE SECCIÓN: el bloque se extiende al ancho del contenedor.
+   Solo el párrafo conserva una longitud de lectura cómoda. */
+.encabezado-seccion {
+    max-width: none;
+    margin: 0 auto 26px;
+    text-align: center;
+}
+.encabezado-seccion > p:not(.subtitulo) {
+    max-width: 75ch;
+    margin-inline: auto;
+}
+
+/* CATÁLOGO Y DESTACADOS: cuadrícula de las ocho referencias. */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--separacion-columnas);
+}
+/* TARJETA INDIVIDUAL DE BOLSO: foto, título, descripción, precio y botón.
+   Usamos medio centímetro de relleno para que cuatro tarjetas no se estrechen. */
+.producto {
+    padding: var(--relleno-tarjeta);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 5px;
+}
+.producto .foto {
+    margin-bottom: 10px;
+}
+.producto h3 {
+    font-size: 1.16rem;
+}
+.producto .precio {
+    margin-top: auto;
+    margin-bottom: 8px;
+}
+.producto .boton {
+    width: 100%;
+}
+.producto p:not(.precio) {
+    color: var(--texto-suave);
+}
+
+/* LLAMADAS A LA ACCIÓN Y PIE DE PÁGINA */
+.franja {
+    background: var(--beige-oscuro);
+    border: 1px solid var(--color-detalles);
+    border-radius: var(--radio);
+    padding: var(--relleno-panel);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.franja > div {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+.franja p:last-child {
+    margin-bottom: 0;
+}
+/* PIE DE PÁGINA: el fondo llega al borde de la ventana; el texto y el menú
+   están dentro de .contenedor y respetan los mismos márgenes que la cabecera. */
+.pie {
+    background: var(--vinotinto);
+    color: var(--blanco);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 0;
+}
+.pie p {
+    margin-bottom: 6px;
+}
+.pie .menu {
+    margin-block: 14px;
+}
+.copyright {
+    font-size: .85rem;
+    color: var(--beige-oscuro);
+}
+
+/* RESPONSIVE: REDISTRIBUCIÓN REAL, SIN OCULTAR EL DESBORDAMIENTO */
+@media (max-width: 1000px) { .productos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+    .cabecera-interior {
+        flex-direction: column;
+        gap: 7px;
+    }
+    .menu {
+        gap: 4px 15px;
+    }
+    .menu a {
+        font-size: .9rem;
+    }
+    .portada {
+        grid-template-columns: 1fr;
+    }
+    .portada-visual img {
+        height: 250px;
+    }
+}
+@media (max-width: 480px) {
+    .productos {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .producto .foto {
+        max-height: 245px;
+    }
+    .franja > .boton {
+        width: 100%;
+    }
+}

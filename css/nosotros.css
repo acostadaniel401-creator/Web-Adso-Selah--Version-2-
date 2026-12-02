@@ -1,0 +1,44 @@
+/* =============================================
+   SELAH - NOSOTROS | ESTILOS DE NOSOTROS.HTML
+   ============================================= */
+
+/* HISTORIA DE LA MARCA */
+.pagina-nosotros .portada {
+    margin-top: 28px;
+}
+.pagina-nosotros .historia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--separacion-columnas);
+    align-items: start;
+}
+/* PANEL LATERAL — INSPIRACIÓN DE LA MARCA, COLOSENSES 3:23
+   Comparte el relleno de 1 cm de la tarjeta de historia. */
+.pagina-nosotros .cita {
+    background: var(--vinotinto);
+    color: var(--blanco);
+    padding: var(--relleno-panel);
+    border-radius: var(--radio);
+}
+.pagina-nosotros .cita blockquote {
+    font: italic 1.3rem/1.6 var(--fuente-titulos);
+}
+.pagina-nosotros .cita cite {
+    display: block;
+    margin-top: 12px;
+    font-size: .9rem;
+}
+/* PRINCIPIOS — EXCELENCIA, HONESTIDAD Y FE */
+.pagina-nosotros .valores .tarjeta {
+    border-top: 3px solid var(--rosa-antiguo);
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 700px) {
+    .pagina-nosotros .portada {
+        margin-top: 16px;
+    }
+    .pagina-nosotros .historia {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,19 @@
+SELAH V2.3 | Registro de comprobaciones locales
+Pruebas automatizadas en Chromium mediante carga aislada, sin visitar WhatsApp ni enviar mensajes. Los canales se simulan únicamente en memoria.
+
+OK: 4 páginas, 8 referencias, 70 enlaces locales y 19 imágenes con alt y archivo existente.
+OK: sintaxis de los 5 scripts JavaScript (Node).
+OK: estructura sintáctica de las 6 hojas CSS.
+OK: index.html, 360/390/768/1024/1280/1920/2560 px: sin desbordamiento; márgenes y relleno verificados; sin errores JS.
+OK: producto.html, 360/390/768/1024/1280/1920/2560 px: sin desbordamiento; márgenes y relleno verificados; sin errores JS.
+OK: nosotros.html, 360/390/768/1024/1280/1920/2560 px: sin desbordamiento; márgenes y relleno verificados; sin errores JS.
+OK: contacto.html, 360/390/768/1024/1280/1920/2560 px: sin desbordamiento; márgenes y relleno verificados; sin errores JS.
+OK: búsqueda sin tildes, filtro combinado, cero resultados, orden ascendente/descendente y reinicio.
+OK: 8 preselecciones simuladas, 8 fichas y 16 cálculos (1 y 20 unidades).
+OK: consulta/pedido, validación, edición, vista previa, texto literal, canales simulados=False; portapapeles: Copia manualmente el texto seleccionado de la vista previa.
+OK: WhatsApp simulado, destino fijo, Unicode, consulta y pedido, clic interceptado, correo alternativo, números inválidos y revocación por edición/autocompletado.
+OK: tarjeta de WhatsApp abierta a 360/390/768/1280/1920 px; botón táctil >=52px; sin desbordamiento.
+OK: formulario protegido si la lógica JavaScript no inicia.
+RESULTADO: todas las pruebas ejecutadas superadas. Navegación HTTP real, fotos originales y canales comerciales reales pendientes.
+
+Control de salida: quedan pendientes nueve recursos gráficos originales (ocho productos y logo), número comercial real, verificación HTTP del sitio y evidencias Git/cliente. La copia manual de respaldo fue comprobada; el navegador de pruebas no autorizó la copia automática.

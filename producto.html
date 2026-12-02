@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- =============================================
+     SELAH - BY BIJHANYILLY | PRODUCTOS
+     Estructura HTML5: la apariencia se controla desde CSS.
+     ============================================= -->
+<html lang="es">
+<head>
+    <!-- CONFIGURACIÓN DEL DOCUMENTO -->
+    <!-- UTF-8 permite tildes; viewport adapta la escala al celular. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de ocho referencias de bolsos SELAH.">
+    <title>SELAH | Productos</title>
+    <link rel="icon" href="img/logo.jpg">
+
+    <!-- ESTILOS: kit, base común y finalmente hoja exclusiva. -->
+    <link rel="stylesheet" href="css/kit.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/producto.css">
+    <!-- SCRIPTS: defer espera a que el navegador lea el HTML. -->
+    <script src="js/producto.js" defer></script>
+</head>
+<body class="pagina-producto">
+    <!-- ACCESIBILIDAD: permite saltar el menú usando el teclado. -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN COMÚN -->
+    <header class="cabecera">
+        <!-- CONTENEDOR DEL ENCABEZADO: alinea marca y menú con los márgenes laterales comunes. -->
+        <div class="contenedor cabecera-interior">
+            <!-- MARCA SELAH: logotipo y nombre; el enlace vuelve al inicio. -->
+            <a class="marca" href="index.html">
+                <img src="img/logo.jpg" alt="Logo de SELAH" width="58" height="58">
+                <span class="marca-texto"><strong>SELAH</strong><small>BY BIJHANYILLY</small></span>
+            </a>
+            <!-- MENÚ PRINCIPAL: Inicio, Productos, Nosotros y Contacto; aria-current identifica la página activa. -->
+            <nav class="menu" aria-label="Menú principal">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html" aria-current="page" class="activo">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: un solo main y un solo h1 por página. -->
+    <main id="contenido" tabindex="-1">
+        <!-- CABECERA COMERCIAL: presentación compacta del catálogo. -->
+        <!-- SECCIÓN — NUESTRA COLECCIÓN: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor catalogo-portada" aria-labelledby="titulo-pagina">
+            <!-- CABECERA COMERCIAL — NUESTRA COLECCIÓN: introducción compacta, sin portada fotográfica.
+                 A diferencia de Inicio, el catálogo prioriza la comparación y selección. -->
+            <div class="portada-texto catalogo-titulo">
+                <p class="subtitulo">SELAH / TIENDA</p>
+                <h1 id="titulo-pagina">Nuestra colección</h1>
+                <p>Compara colores y precios. Encuentra tu bolso y prepara el pedido de la referencia que prefieras.</p>
+            </div>
+            <!-- RESUMEN DEL CATÁLOGO: datos de las ocho referencias originales. -->
+            <div class="catalogo-resumen">
+                <div><strong>8</strong><span>referencias</span></div>
+                <div><strong>$70.000–$85.000</strong><span>Precios en COP</span></div>
+                <a href="contacto.html#formulario">¿Necesitas asesoría?</a>
+            </div>
+        </section>
+        <!-- CATÁLOGO: HTML visible incluso si JavaScript está desactivado. -->
+        <!-- SECCIÓN — DESCUBRE NUESTROS BOLSOS: .contenedor mantiene la alineación lateral de todo el sitio. -->
+        <section class="contenedor seccion" id="catalogo" aria-labelledby="titulo-catalogo">
+            <!-- TÍTULO Y PRESENTACIÓN DE LA SECCIÓN: bloque centrado de ancho completo. -->
+            <div class="encabezado-seccion"><h2 id="titulo-catalogo">Descubre nuestros bolsos</h2><p>Selecciona la referencia que más te gusta. Disponibilidad y envío por confirmar.</p></div>
+            <!-- FILTROS: se habilitan cuando producto.js ha iniciado. -->
+            <div class="tarjeta filtros" id="filtros" hidden>
+                <!-- FILTRO POR NOMBRE O COLOR: la entrada activa la búsqueda de producto.js. -->
+                <div><label for="buscar">Buscar por nombre o color</label><input id="buscar" type="search" placeholder="Ej. negro, beige, lila" maxlength="80"></div>
+                <!-- FILTRO POR PRECIO MÁXIMO: limita las referencias según el valor elegido. -->
+                <div><label for="rango">Precio máximo</label><select id="rango"><option value="">Todos los precios</option><option value="70000">$70.000 COP</option><option value="80000">$80.000 COP</option><option value="85000">$85.000 COP</option></select></div>
+                <!-- ORDEN DE RESULTADOS: cambia la posición de las tarjetas, no sus precios. -->
+                <div><label for="orden">Ordenar por</label><select id="orden"><option value="original">Orden de colección</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></div>
+                <div class="acciones"><button id="limpiar" type="button" class="boton boton-secundario">Limpiar filtros</button></div>
+            </div>
+            <!-- CONTADOR DEL CATÁLOGO: informa el número de referencias visibles tras filtrar. -->
+            <p class="estado-catalogo" id="estado-catalogo" role="status">8 referencias</p>
+            <!-- CUADRÍCULA DE BOLSOS: cuatro columnas en escritorio, dos en tablet y una en celulares estrechos. -->
+            <div class="productos" id="lista-productos">
+                <!-- REFERENCIA: BEIGE. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="beige" data-precio="70000">
+                    <img class="foto" src="img/beige.jpg" alt="Bolso color beige de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color beige</h3>
+                    <p>Elegante y perfecto para tu día a día.</p>
+                    <p class="precio">$70.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=beige#formulario" aria-label="Pedir Bolso color beige">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: NEGRO. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="negro" data-precio="70000">
+                    <img class="foto" src="img/Negro.jpg" alt="Bolso color negro de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color negro</h3>
+                    <p>Un diseño clásico y casual.</p>
+                    <p class="precio">$70.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=negro#formulario" aria-label="Pedir Bolso color negro">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: NEGRO-GRANDE. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="negro-grande" data-precio="80000">
+                    <img class="foto" src="img/NegroC.jpg" alt="Bolso negro grande de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso negro grande</h3>
+                    <p>Ideal para tus salidas elegantes.</p>
+                    <p class="precio">$80.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=negro-grande#formulario" aria-label="Pedir Bolso negro grande">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: LILA. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="lila" data-precio="80000">
+                    <img class="foto" src="img/lila.jpg" alt="Bolso color lila de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color lila</h3>
+                    <p>Moderno, delicado y especial.</p>
+                    <p class="precio">$80.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=lila#formulario" aria-label="Pedir Bolso color lila">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: BLANCO. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="blanco" data-precio="85000">
+                    <img class="foto" src="img/blanco.jpg" alt="Bolso color blanco de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color blanco</h3>
+                    <p>Perfecto para combinar tus outfits.</p>
+                    <p class="precio">$85.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=blanco#formulario" aria-label="Pedir Bolso color blanco">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: GORGONA. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="gorgona" data-precio="70000">
+                    <img class="foto" src="img/gorgona.jpg" alt="Bolso color gorgona de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color gorgona</h3>
+                    <p>Un diseño llamativo y diferente.</p>
+                    <p class="precio">$70.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=gorgona#formulario" aria-label="Pedir Bolso color gorgona">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: CAFE. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="cafe" data-precio="85000">
+                    <img class="foto" src="img/cafe.jpg" alt="Bolso café y negro de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso café y negro</h3>
+                    <p>Elegancia para cualquier ocasión.</p>
+                    <p class="precio">$85.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=cafe#formulario" aria-label="Pedir Bolso café y negro">Pedir este bolso</a>
+                </article>
+                <!-- REFERENCIA: LADRILLO. El enlace preselecciona este bolso. -->
+                <article class="tarjeta producto" data-producto="ladrillo" data-precio="85000">
+                    <img class="foto" src="img/ladrillo.jpg" alt="Bolso color ladrillo de la colección SELAH" width="800" height="600" loading="lazy">
+                    <h3>Bolso color ladrillo</h3>
+                    <p>Un diseño moderno y casual.</p>
+                    <p class="precio">$85.000 COP</p>
+                    <a class="boton" href="contacto.html?modo=pedido&amp;producto=ladrillo#formulario" aria-label="Pedir Bolso color ladrillo">Pedir este bolso</a>
+                </article>
+            </div>
+            <p id="sin-resultados" class="aviso sin-resultados" hidden>No hay bolsos que coincidan con los filtros. Prueba otro nombre o precio.</p>
+        </section>
+        <!-- CIERRE COMERCIAL -->
+        <!-- SECCIÓN DE CIERRE — ¿NECESITAS AYUDA PARA ELEGIR?: invitación a continuar navegando. -->
+        <section class="contenedor seccion"><div class="franja"><div><h2>¿Necesitas ayuda para elegir?</h2><p>Pregúntanos por las referencias y los detalles de tu compra.</p></div><a class="boton" href="contacto.html#formulario">Consultar a SELAH</a></div></section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA: conserva los mismos enlaces del encabezado. -->
+    <footer class="pie">
+        <!-- CONTENEDOR INTERIOR DEL PIE: alinea los textos y los enlaces con el resto de la tienda. -->
+        <div class="contenedor">
+            <p><strong>SELAH - BY BIJHANYILLY</strong></p>
+            <p>Tu estilo, tu esencia. · Medellín, Colombia</p>
+            <!-- MENÚ DEL PIE DE PÁGINA: repite los cuatro destinos de la navegación principal. -->
+            <nav class="menu" aria-label="Navegación del pie de página">
+                <a href="index.html">Inicio</a>
+                <a href="producto.html" aria-current="page" class="activo">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+            <p>Colosenses 3:23</p>
+            <p class="copyright">© 2026 SELAH. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

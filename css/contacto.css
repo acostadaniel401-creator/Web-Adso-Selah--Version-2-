@@ -1,0 +1,383 @@
+/* =============================================
+   SELAH - CONTACTO | ESTILOS DE CONTACTO.HTML
+   El módulo consume las variables del kit, sin duplicarlas.
+   ============================================= */
+
+/* PORTADA Y TARJETAS DE ATENCIÓN */
+.pagina-contacto .portada {
+    margin-top: 28px;
+}
+.pagina-contacto .servicios .tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    border-top: 3px solid var(--rosa-antiguo);
+}
+.pagina-contacto .servicios .tarjeta .enlace-servicio {
+    margin-top: auto;
+    font-weight: bold;
+    padding-block: 10px;
+}
+
+/* FORMULARIO Y PANEL LATERAL */
+.pagina-contacto .ct-atencion {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--separacion-columnas);
+    align-items: start;
+    scroll-margin-top: 20px;
+}
+/* PANELES DE ATENCIÓN: ambas columnas pueden reducirse sin desbordar. */
+.pagina-contacto .ct-panel,
+.pagina-contacto .ct-lateral {
+    min-width: 0;
+}
+/* PANEL LATERAL — NUESTROS CANALES: WhatsApp, correo, ubicación y horario. */
+.pagina-contacto .ct-lateral {
+    background: var(--vinotinto);
+    color: var(--blanco);
+    border-radius: var(--radio);
+    padding: var(--relleno-panel);
+}
+.pagina-contacto .ct-lateral :is(h2, h3, .subtitulo, a) {
+    color: var(--blanco);
+}
+.pagina-contacto .ct-lateral :focus-visible {
+    outline-color: var(--blanco);
+}
+/* DATOS DE ATENCIÓN: separadores de cada canal comercial. */
+.pagina-contacto .ct-dato {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--rosa-antiguo);
+    overflow-wrap: anywhere;
+}
+.pagina-contacto .ct-dato p {
+    margin-bottom: 0;
+}
+.pagina-contacto .ct-lateral blockquote {
+    font: italic 1.1rem/1.6 var(--fuente-titulos);
+    margin-top: 20px;
+}
+.pagina-contacto .ct-lateral cite {
+    display: block;
+    font-size: .9rem;
+    margin-top: 8px;
+}
+
+/* SELECTOR DE MODALIDAD: CONSULTA O PEDIDO */
+.pagina-contacto .ct-modos {
+    margin-block: 20px;
+}
+.pagina-contacto .ct-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+.pagina-contacto .ct-selector label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    border: 1px solid var(--borde-control);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+}
+.pagina-contacto .ct-selector input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+/* :has() resalta la tarjeta que contiene el radio seleccionado. */
+.pagina-contacto .ct-selector label:has(input:checked) {
+    background: var(--color-fondo);
+    border-color: var(--vinotinto);
+}
+
+/* CAMPOS Y VALIDACIONES */
+.pagina-contacto .ct-grupo {
+    margin-top: 18px;
+}
+.pagina-contacto .ct-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--separacion-columnas);
+    margin-block: 12px 20px;
+}
+.pagina-contacto .ct-campo {
+    min-width: 0;
+}
+.pagina-contacto .ct-campo label {
+    display: block;
+    margin-bottom: 6px;
+}
+/* 1 / -1 hace que el elemento ocupe la cuadrícula completa. */
+.pagina-contacto .ct-ancho {
+    grid-column: 1 / -1;
+}
+.pagina-contacto .ct-nota {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px;
+    color: var(--texto-suave);
+}
+.pagina-contacto .ct-privacidad {
+    margin-bottom: 18px;
+}
+.pagina-contacto .ct-estado {
+    color: var(--vinotinto);
+    font-size: .9rem;
+    margin-top: 10px;
+}
+.pagina-contacto .ct-estado:empty {
+    display: none;
+}
+
+/* FICHA DE PRODUCTO Y RESUMEN ECONÓMICO */
+.pagina-contacto .ct-ficha {
+    display: grid;
+    grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--color-detalles);
+    border-radius: 10px;
+    background: var(--beige);
+}
+.pagina-contacto .ct-ficha img {
+    height: 100px;
+    object-fit: contain;
+}
+.pagina-contacto .ct-ficha p {
+    margin-bottom: 0;
+}
+/* SUBTOTAL DEL PEDIDO: resumen de cantidad por precio y aviso de envío. */
+.pagina-contacto .ct-total {
+    background: var(--color-fondo);
+    padding: 16px;
+    border-radius: 10px;
+}
+.pagina-contacto .ct-total output {
+    display: block;
+    font: bold 1.65rem var(--fuente-titulos);
+    color: var(--vinotinto);
+    overflow-wrap: anywhere;
+}
+
+/* VISTA PREVIA DEL MENSAJE */
+.pagina-contacto .ct-resultado {
+    margin-top: 22px;
+    border: 1px solid var(--color-detalles);
+    border-radius: 12px;
+    background: var(--beige);
+    padding: 16px;
+    min-width: 0;
+}
+/* pre-wrap conserva los saltos del ticket y permite ajustar líneas largas. */
+.pagina-contacto .ct-resultado pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    background: var(--blanco);
+    padding: 12px;
+    border-radius: 8px;
+    margin-block: 12px;
+    user-select: text;
+}
+
+/* PREGUNTAS FRECUENTES: ACORDEONES NATIVOS */
+.pagina-contacto .ct-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--separacion-columnas);
+}
+.pagina-contacto details {
+    background: var(--blanco);
+    border: 1px solid var(--color-detalles);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+.pagina-contacto summary {
+    color: var(--vinotinto);
+    cursor: pointer;
+    padding: var(--relleno-tarjeta);
+    font-weight: bold;
+}
+.pagina-contacto details[open] summary {
+    background: var(--beige-oscuro);
+    border-radius: 10px 10px 0 0;
+}
+.pagina-contacto details p {
+    padding: 12px var(--relleno-tarjeta) 0;
+}
+
+/* ADAPTACIÓN A TABLET Y CELULARES */
+@media (max-width: 900px) { .pagina-contacto .ct-campos { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+    .pagina-contacto .portada {
+        margin-top: 16px;
+    }
+    .pagina-contacto :is(.ct-atencion, .ct-faq) {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 400px) {
+    .pagina-contacto .ct-selector {
+        grid-template-columns: 1fr;
+    }
+    .pagina-contacto .ct-panel form > .boton {
+        width: 100%;
+    }
+}
+
+/* =============================================
+   CONTACTO — 08. EXPERIENCIA DE ENVÍO POR WHATSAPP
+   Tarjeta de revisión, progreso y acciones de atención.
+   Se conserva la paleta compartida del kit de SELAH.
+   ============================================= */
+
+/* ENCABEZADO DE CONFIRMACIÓN DEL MENSAJE
+   Flexbox alinea el icono con el título. El icono indica validación,
+   no que el mensaje ya haya sido enviado. */
+.pagina-contacto .ct-confirmacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.pagina-contacto .ct-confirmacion > div { min-width: 0; }
+.pagina-contacto .ct-confirmacion .subtitulo { margin-bottom: 4px; font-size: .7rem; letter-spacing: .08em; }
+.pagina-contacto .ct-confirmacion h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.pagina-contacto .ct-confirmacion-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    height: 42px;
+    color: var(--blanco);
+    background: var(--vinotinto);
+    border-radius: 50%;
+}
+.pagina-contacto .ct-confirmacion-icono svg { width: 24px; height: 24px; }
+
+/* INDICADOR DE LOS TRES PASOS: PREPARAR, REVISAR Y WHATSAPP
+   Las tres columnas son iguales. aria-current marca la revisión actual. */
+.pagina-contacto .ct-progreso {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 18px 0;
+    font-size: .75rem;
+    color: var(--texto-suave);
+}
+.pagina-contacto .ct-progreso li {
+    border-top: 3px solid var(--color-detalles);
+    padding-top: 6px;
+    overflow-wrap: anywhere;
+}
+.pagina-contacto .ct-progreso li:first-child,
+.pagina-contacto .ct-progreso li[aria-current="step"] {
+    color: var(--vinotinto);
+    border-color: var(--vinotinto);
+}
+.pagina-contacto .ct-progreso li[aria-current="step"] { font-weight: bold; }
+
+/* TARJETA DEL TICKET: IDENTIDAD DE LA TIENDA Y MENSAJE
+   El fondo beige del texto diferencia el mensaje de las acciones. */
+.pagina-contacto .ct-ticket {
+    background: var(--blanco);
+    border: 1px solid var(--color-detalles);
+    border-radius: 12px;
+    padding: clamp(10px, 2vw, 18px);
+    min-width: 0;
+}
+.pagina-contacto .ct-ticket-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--vinotinto);
+    border-bottom: 1px solid var(--color-detalles);
+    padding-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+.pagina-contacto .ct-ticket-icono { flex: 0 0 24px; }
+.pagina-contacto .ct-ticket-icono svg { display: block; width: 24px; height: 24px; }
+.pagina-contacto .ct-ticket-cabecera small { display: block; color: var(--texto-suave); }
+.pagina-contacto .ct-ticket pre {
+    background: var(--color-fondo);
+    border-radius: 8px;
+    margin-block: 12px;
+    max-width: 100%;
+}
+.pagina-contacto .ct-ticket-estado { font-size: .82rem; color: var(--texto-suave); margin: 0; overflow-wrap: anywhere; }
+
+/* DESTINATARIO Y ACCIÓN PRINCIPAL — ENVIAR POR WHATSAPP
+   El botón es un enlace nativo con un área táctil de al menos 52px.
+   Se usa vinotinto SELAH y un icono de conversación propio. */
+.pagina-contacto .ct-wa-destino {
+    font-size: .85rem;
+    font-weight: bold;
+    color: var(--vinotinto);
+    margin: 16px 0 8px;
+    overflow-wrap: anywhere;
+}
+.pagina-contacto .ct-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 12px;
+    margin: 0;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+.pagina-contacto .ct-wa-icono { width: 25px; height: 25px; flex: 0 0 25px; }
+.pagina-contacto .ct-wa-flecha { font-size: 1.1rem; }
+.pagina-contacto .ct-whatsapp span { min-width: 0; overflow-wrap: anywhere; }
+/* ESTADO SIN CANAL: el botón deshabilitado no debe parecer interactivo. */
+.pagina-contacto .ct-whatsapp:disabled {
+    color: var(--cafe);
+    background: var(--beige-oscuro);
+    border: 1px solid var(--color-detalles);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+.pagina-contacto .ct-aviso-envio { margin: 10px 0 16px; font-size: .86rem; text-align: center; }
+.pagina-contacto .ct-editar { width: 100%; margin: 0; }
+
+/* OPCIONES DE RESPALDO: COPIA Y CORREO
+   details permite abrirlas sin JavaScript y mantiene la acción principal visible. */
+.pagina-contacto .ct-alternativas {
+    margin: 16px 0 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-detalles);
+    border-radius: 0;
+}
+.pagina-contacto .ct-alternativas summary {
+    padding: 12px 0;
+    font-size: .85rem;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+.pagina-contacto .ct-alternativas[open] summary { background: transparent; }
+.pagina-contacto .ct-alternativas-acciones { margin-top: 4px; }
+.pagina-contacto .ct-alternativas .ct-estado { padding: 0; }
+
+/* CELULARES: conserva los botones de ancho completo y el texto legible a 360px. */
+@media (max-width: 400px) {
+    .pagina-contacto .ct-resultado { padding: 12px; }
+    .pagina-contacto .ct-confirmacion { gap: 9px; }
+    .pagina-contacto .ct-confirmacion-icono { flex-basis: 34px; height: 34px; }
+    .pagina-contacto .ct-confirmacion-icono svg { width: 20px; height: 20px; }
+    .pagina-contacto .ct-whatsapp { font-size: .94rem; gap: 7px; }
+    .pagina-contacto .ct-alternativas-acciones > * { width: 100%; }
+}
+@media (forced-colors: active) {
+    .pagina-contacto .ct-whatsapp:disabled { border-color: GrayText; color: GrayText; }
+}
